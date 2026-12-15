@@ -40,7 +40,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel);outline
 <a class="mark" href="#top" aria-label="Genesis Wake, home">
 <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f08a3c" stroke-width="2"/><path d="M2 13h22M13 2c4 4 4 18 0 22" fill="none" stroke="#e9e6df" stroke-width="1.6"/></svg>
 GENESIS WAKE</a>
-<nav aria-label="Sections"><a href="#world">The world</a><a href="#living">Living galaxy</a><a href="#lens">The Lens</a><a href="#features">Features</a><a href="#updates">Updates</a></nav>
+<nav aria-label="Sections"><a href="#world">The world</a><a href="#living">Living galaxy</a><a href="#lens">The Lens</a><a href="#features">Features</a><a href="#updates">Updates</a><a href="/devlog/">Devlog</a><a href="#contact">Contact</a></nav>
 </div>
 </header>
 
@@ -188,13 +188,37 @@ GENESIS WAKE</a>
 </section>
 
 <style>
+#contact .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.mail{display:inline-flex;align-items:center;gap:12px;font-family:Rajdhani,sans-serif;font-weight:700;font-size:clamp(24px,3vw,34px);color:var(--life);text-decoration:none;border-bottom:2px solid transparent;min-height:48px}
+.mail:hover,.mail:focus-visible{border-bottom-color:var(--life);outline:none}
+.reasons{display:grid;gap:10px;margin:0;padding:0;list-style:none;color:var(--mute)}
+.reasons li{padding-left:22px;position:relative}
+.reasons li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+@media(max-width:860px){#contact .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+<div class="wrap grid">
+<div>
+<h2>Contact</h2>
+<p class="lede" style="margin-top:16px">Questions, press, playtests or just want to say hello? Email me, I read everything.</p>
+<p style="margin-top:22px"><a class="mail" href="mailto:hello@genesiswake.com">hello@genesiswake.com</a></p>
+</div>
+<ul class="reasons">
+<li>Press and content creators: keys and info as the demo gets closer</li>
+<li>Playtests: sign up on the Discord for first news</li>
+<li>Feedback and ideas: always welcome</li>
+</ul>
+</div>
+</section>
+
+<style>
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
 </style>
 <footer>
 <div class="wrap">
-<span>© 2026 Genesis Wake. All rights reserved.</span>
-<span><a href="https://discord.gg/YrG5gcTmx" style="color:inherit">Discord</a> · <a href="https://bsky.app/profile/genesiswake.com" style="color:inherit">Bluesky</a> · <a href="https://x.com/genesiswakegame" style="color:inherit">X</a> · <a href="https://www.reddit.com/r/GenesisWake/" style="color:inherit">Reddit</a></span>
+<span>© 2026 Genesis Wake. All rights reserved. <a href="mailto:hello@genesiswake.com" style="color:inherit">hello@genesiswake.com</a></span>
+<span><a href="/devlog/" style="color:inherit">Devlog</a> · <a href="https://discord.gg/YrG5gcTmx" style="color:inherit">Discord</a> · <a href="https://bsky.app/profile/genesiswake.com" style="color:inherit">Bluesky</a> · <a href="https://x.com/genesiswakegame" style="color:inherit">X</a> · <a href="https://www.reddit.com/r/GenesisWake/" style="color:inherit">Reddit</a></span>
 <span>Features and images show a game in development and may change.</span>
 </div>
 </footer>

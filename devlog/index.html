@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devlog · Genesis Wake</title>
+<meta name="description" content="Development log for Genesis Wake, a solo-developed space game where every universe is generated with a real history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0c12;--deep:#10141d;--panel:#161b26;--ink:#e9e6df;--mute:#aeb4bf;--line:#2a3140;--sun:#f08a3c;--life:#5fd0c8;--war:#e5604f;--glow:#ffd29a;--term:#05070b;--amber:#F2A541;--cyan:#7CC6D6;--green:#8FD694}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rajdhani,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}
+p{margin:0}
+a{color:var(--life)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.lede{font-size:17px;color:var(--mute);max-width:62ch}
+.small{font-size:13px;color:var(--mute)}
+header{position:sticky;top:0;z-index:5;background:rgba(10,12,18,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.mark{font-family:Rajdhani,sans-serif;font-weight:700;font-size:22px;letter-spacing:.18em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-weight:500;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible,nav a[aria-current]{color:var(--ink);background:var(--panel);outline:none}
+
+.intro{background:radial-gradient(1200px 500px at 80% -10%,rgba(240,138,60,.16),transparent 60%),var(--deep);border-bottom:1px solid var(--line)}
+.intro h1{font-size:clamp(44px,6vw,72px)}
+.intro .lede{margin-top:16px}
+
+.posts{display:grid;gap:clamp(56px,8vw,96px)}
+.post{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.post:nth-child(even) .copy{order:2}
+.meta{font:500 13px/1.4 "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--sun);text-transform:uppercase}
+.post h2{margin-top:10px}
+.post .lede{margin-top:14px}
+.post .lede + .lede{margin-top:12px}
+.tag{display:inline-block;margin-top:18px;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+@media(max-width:900px){.post{grid-template-columns:minmax(0,1fr)}.post:nth-child(even) .copy{order:0}}
+
+/* terminal look, matching the Instagram posts */
+.term{background:var(--term);border:1px solid #233046;border-radius:16px;padding:20px;font:15px/1.55 "IBM Plex Mono",monospace;color:var(--amber);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.term .c{color:var(--cyan)}
+.term .r{color:var(--war)}
+.term .g{color:var(--green)}
+.term .dim{color:#6f7787}
+
+/* HUD levels */
+.huds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hud{background:var(--term);border:1px solid #233046;border-radius:14px;padding:14px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;font:12px/1.4 "IBM Plex Mono",monospace;color:var(--amber);position:relative;overflow:hidden}
+.hud::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(124,198,214,.09),transparent 55%)}
+.hud b{font:600 15px/1.2 Rajdhani,sans-serif;letter-spacing:.08em;color:var(--ink);position:relative}
+.hud span{position:relative;display:block}
+.hud .c{color:var(--cyan)}
+.hud .r{color:var(--war)}
+@media(max-width:560px){.huds{grid-template-columns:minmax(0,1fr)}.hud{aspect-ratio:auto;min-height:160px}}
+
+/* perf bars */
+.bars{display:grid;gap:18px}
+.bar{display:grid;grid-template-columns:72px minmax(0,1fr) 84px;gap:14px;align-items:center;font:500 14px/1 "IBM Plex Mono",monospace}
+.bar .track{height:26px;background:#0f141d;border-radius:6px;position:relative;overflow:visible}
+.bar .fill{height:100%;border-radius:6px}
+.limit{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--green)}
+.limit-label{font:500 12px/1.3 "IBM Plex Mono",monospace;color:var(--green);margin-top:6px}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.num{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.num strong{display:block;font:700 clamp(32px,4vw,44px)/1 Rajdhani,sans-serif;color:var(--sun)}
+.num span{display:block;margin-top:8px;color:var(--mute)}
+@media(max-width:480px){.nums{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 58px;position:relative;color:var(--mute)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#17110a;font-weight:600;font-size:14px}
+.steps li strong{color:var(--ink)}
+
+
+/* hbars */
+.hb{display:grid;gap:12px}
+.hb div{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:12px;align-items:center;font:500 14px/1.2 "IBM Plex Mono",monospace;color:var(--mute)}
+.hb i{display:block;height:22px;border-radius:5px}
+.hb b{color:var(--ink);font-weight:500;text-align:right}
+/* ship diagram */
+.ship svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font:500 12px/1.3 "IBM Plex Mono",monospace;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--k)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.pair div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--mute);font-size:15px}
+.pair b{display:block;color:var(--ink);font-family:Rajdhani,sans-serif;font-size:19px;margin-bottom:4px}
+@media(max-width:480px){.pair{grid-template-columns:minmax(0,1fr)}.hb div{grid-template-columns:90px minmax(0,1fr) 40px}}
+#contact{border-top:1px solid var(--line);background:var(--deep)}
+#contact .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.mail{display:inline-flex;align-items:center;font-family:Rajdhani,sans-serif;font-weight:700;font-size:clamp(24px,3vw,34px);color:var(--life);text-decoration:none;border-bottom:2px solid transparent;min-height:48px}
+.mail:hover,.mail:focus-visible{border-bottom-color:var(--life);outline:none}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;color:#14100a;background:var(--sun)}
+.btn:hover,.btn:focus-visible{filter:brightness(1.08);outline:2px solid var(--glow);outline-offset:2px}
+.socs{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px}
+.socs a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+@media(max-width:860px){#contact .grid{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<a class="mark" href="/" aria-label="Genesis Wake, home">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f08a3c" stroke-width="2"/><path d="M2 13h22M13 2c4 4 4 18 0 22" fill="none" stroke="#e9e6df" stroke-width="1.6"/></svg>
+GENESIS WAKE</a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/devlog/" aria-current="page">Devlog</a><a href="#contact">Contact</a></nav>
+</div>
+</header>
+
+<section class="band intro">
+<div class="wrap">
+<p class="meta">Genesis Wake · Devlog</p>
+<h1 style="margin-top:10px">Building a galaxy with a past</h1>
+<p class="lede">Notes from development: what I'm building, how it works and what I've learned along the way. Everything here is work in progress and may change.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap posts">
+
+<article class="post" id="how-states-end">
+<div class="copy">
+<p class="meta">Devlog #5 · World log · December 2026</p>
+<h2>How empires end</h2>
+<p class="lede">States in Genesis Wake are mortal. Across 30 test universes of 20 star systems, a state typically lasts about 450 years before it falls. Here is how it ends.</p>
+<p class="lede">The people survive, though. They move on, found new states and often rebuild on their own ruins. Every civilization leaves layers: in those 30 universes the history recorded 406 fallen capitals, 308 lost technologies and 146 derelict ships, waiting to be found.</p>
+<p class="lede">Coming next: a few civilizations will vanish completely, leaving true precursor sites that nobody remembers.</p>
+<span class="tag">IN DEVELOPMENT · TEST UNIVERSES</span>
+</div>
+<div class="term" role="img" aria-label="Bar chart of how states end in 20-system test universes: conquest 39 percent, civil collapse 33 percent, ecological collapse 24 percent, plague 5 percent.">
+<p class="dim">How states end · 30 universes · 20 systems</p>
+<div class="hb" style="margin-top:18px">
+<div><span>CONQUEST</span><i style="width:100%;background:var(--war)"></i><b>39%</b></div>
+<div><span>CIVIL</span><i style="width:85%;background:var(--amber)"></i><b>33%</b></div>
+<div><span>ECOLOGICAL</span><i style="width:62%;background:var(--green)"></i><b>24%</b></div>
+<div><span>PLAGUE</span><i style="width:13%;background:var(--cyan)"></i><b>5%</b></div>
+</div>
+<p class="dim" style="margin-top:16px">Shares rounded. Each end leaves a cause the Lens can show you.</p>
+</div>
+</article>
+
+<article class="post" id="wars-in-progress">
+<div class="copy">
+<p class="meta">Devlog #4 · World log · December 2026</p>
+<h2>You arrive mid-war</h2>
+<p class="lede">Wars in Genesis Wake don't reset when you start playing. A war lasts until something in the history actually ends it: one side is absorbed, a treaty is signed after generations without a battle, or a government falls.</p>
+<p class="lede">So the galaxy you step into already has fronts. In the test universes, about 1 in 10 states is at war when play begins in a 20-system universe, and nearly 1 in 5 in a 50-system one. Those wars carry straight into live play.</p>
+<p class="lede">Rivalry isn't only between species, either. Successor states of the same people fight over who inherited what.</p>
+<span class="tag">IN DEVELOPMENT · TEST UNIVERSES</span>
+</div>
+<div class="nums">
+<div class="num"><strong>10.5%</strong><span>of states at war when play begins (20 systems)</span></div>
+<div class="num"><strong>18.4%</strong><span>of states at war when play begins (50 systems)</span></div>
+<div class="num"><strong>201</strong><span>wars between civilizations in the 50-system test batch, up from 0 before this month's changes</span></div>
+<div class="num"><strong>3 in 4</strong><span>civilizations can build jump drives, so wars cross the stars</span></div>
+</div>
+</article>
+
+<article class="post" id="inside-out">
+<div class="copy">
+<p class="meta">Devlog #3 · Process · December 2026</p>
+<h2>Building ships from the inside out</h2>
+<p class="lede">In Genesis Wake you can walk around inside ships, stations and buildings, and their interiors come from the simulation: a bridge, crew quarters, a cargo hold by the ramp, engineering at the stern by the engines.</p>
+<p class="lede">So the ships are designed backwards. The interior layout comes first, and the hull is assembled from sections that wrap around it. Everything snaps to one grid (2.5 m cells, 3 m decks on ships, 4.5 m on stations), and every airlock, docking port and cargo ramp on the outside matches a door on the inside.</p>
+<p class="lede">High-tech and low-tech ships share the same logical layout. Only the style changes.</p>
+<span class="tag">WORK IN PROGRESS · DIAGRAM</span>
+</div>
+<div class="term ship" role="img" aria-label="Diagram of a ship built from sections, bow to stern: bridge, crew, cargo with a ramp, and engineering by the engines, with sockets for airlock, docking port and cargo ramp.">
+<p class="dim">Courier, side view · sections wrap the rooms</p>
+<svg viewBox="0 0 520 170" aria-hidden="true" style="margin-top:14px">
+<g fill="none" stroke-width="2">
+<path d="M18 85 L70 52 H120 V118 H70 Z" stroke="#7CC6D6"/>
+<rect x="124" y="52" width="110" height="66" rx="4" stroke="#F2A541"/>
+<rect x="238" y="44" width="140" height="82" rx="4" stroke="#8FD694"/>
+<rect x="382" y="52" width="96" height="66" rx="4" stroke="#e5604f"/>
+<path d="M478 62 h22 v14 h-22 M478 94 h22 v14 h-22" stroke="#e5604f"/>
+</g>
+<g stroke="#2a3140" stroke-dasharray="3 4"><path d="M124 85 H234 M238 85 H378"/><path d="M179 52 V118"/></g>
+<g font-family="IBM Plex Mono,monospace" font-size="12" fill="#e9e6df">
+<text x="62" y="90">BRIDGE</text><text x="152" y="76">CREW</text><text x="148" y="106">MESS</text>
+<text x="284" y="90">CARGO</text><text x="396" y="90">ENGINES</text>
+</g>
+<g fill="#ffd29a"><circle cx="179" cy="52" r="5"/><circle cx="308" cy="126" r="5"/><circle cx="96" cy="52" r="5"/></g>
+<g font-family="IBM Plex Mono,monospace" font-size="11" fill="#ffd29a">
+<text x="150" y="38">AIRLOCK</text><text x="276" y="148">CARGO RAMP</text><text x="62" y="38">DOCK</text>
+</g>
+</svg>
+<div class="legend"><span style="--k:#7CC6D6">bow</span><span style="--k:#F2A541">crew</span><span style="--k:#8FD694">cargo</span><span style="--k:#e5604f">engineering</span><span style="--k:#ffd29a">socket</span></div>
+<div class="pair"><div><b>Low tech</b>Exposed frames, riveted plates, bolted-on tanks, chemical engines.</div><div><b>High tech</b>Smooth integrated hulls, flush panels, drive glow.</div></div>
+</div>
+</article>
+
+<article class="post" id="census">
+<div class="copy">
+<p class="meta">Devlog #2 · Process · December 2026</p>
+<h2>How I test a universe</h2>
+<p class="lede">When your game is a simulation, "does it work?" means "does the history come out believable?" So every change runs through a census: I generate dozens of universes and check the numbers (how long states last, how often wars break out, how many civilizations reach space) against target ranges.</p>
+<p class="lede">This week the whole test suite moved to the new world generator. Rebuilding 662 tests on fresh universes turned up two hidden bugs that the old test worlds had been masking. I also learned the hard way that test worlds need cleaning up: leftover temporary files filled 95 GB of my drive mid-run. Now every test suite cleans up after itself.</p>
+<span class="tag">MEASURED IN TESTING</span>
+</div>
+<div class="nums">
+<div class="num"><strong>~3 min</strong><span>to generate a 20-system universe with its full history</span></div>
+<div class="num"><strong>13%</strong><span>faster generation at 100 systems after this month's work</span></div>
+<div class="num"><strong>567 / 578</strong><span>test suites passing on the new generator; the rest are planned changes</span></div>
+<div class="num"><strong>95 GB</strong><span>of leftover test worlds cleaned up. Lesson learned.</span></div>
+</div>
+</article>
+
+<article class="post" id="universe-born">
+<div class="copy">
+<p class="meta">Devlog #1 · December 2026</p>
+<h2>How a universe is born</h2>
+<p class="lede">Most space games build a galaxy and then fill it with places. Genesis Wake runs the galaxy's history first, and the places are what's left behind.</p>
+<p class="lede">Everything is deterministic: the same universe code always produces the same history.</p>
+<span class="tag">SIMULATED, NOT SCRIPTED</span>
+</div>
+<ol class="steps">
+<li><strong>Stars and planets form.</strong> A universe is billions of years old before anything lives in it.</li>
+<li><strong>Life has to earn its way up.</strong> A species only becomes intelligent once its world has a truly complex ecosystem. Many worlds never get there.</li>
+<li><strong>Civilizations rise, and states fall.</strong> Conquest, civil war, ecological disaster and plague end states. The survivors move on and build again, often on their own ruins.</li>
+<li><strong>Eras leave layers.</strong> Fallen capitals, lost technologies and derelict fleets mark where history happened.</li>
+<li><strong>You arrive in the present.</strong> The ruin you stand in has a date, a cause and an heir.</li>
+</ol>
+</article>
+
+<article class="post" id="galaxy-numbers">
+<div class="copy">
+<p class="meta">World log · December 2026</p>
+<h2>The galaxy you walk into</h2>
+<p class="lede">What a typical 50-star-system test universe looks like at the moment the game begins.</p>
+<span class="tag">IN DEVELOPMENT · TEST UNIVERSES</span>
+</div>
+<div class="nums">
+<div class="num"><strong>4.5 billion</strong><span>years of simulated history behind it</span></div>
+<div class="num"><strong>~500 yrs</strong><span>the typical life of a state before it falls</span></div>
+<div class="num"><strong>3 in 4</strong><span>civilizations can build jump drives</span></div>
+<div class="num"><strong>0</strong><span>have finished the tech tree. Lost knowledge waits in the ruins.</span></div>
+</div>
+</article>
+
+<article class="post" id="performance">
+<div class="copy">
+<p class="meta">Dev log · December 2026</p>
+<h2>From 44 ms to 4 ms</h2>
+<p class="lede">Every person in Genesis Wake lives their own life: working, trading, voting, holding grudges. That gets heavy fast. In a 50-star-system test world, the slowest responses to the player were taking 44 ms, enough to feel.</p>
+<p class="lede">So I rebuilt how the game answers you. The player always goes first, and the busy work happens in the background. Same world, now about 4 ms.</p>
+<span class="tag">MEASURED IN TESTING</span>
+</div>
+<div class="term" role="img" aria-label="Bar chart: slowest response to the player fell from 44.08 milliseconds before the rebuild to 3.97 milliseconds after, well under the 16.7 millisecond budget of one frame at 60 frames per second.">
+<p class="dim">p99 response to the player · 50-system world</p>
+<div class="bars" style="margin-top:18px">
+<div class="bar"><span class="dim">BEFORE</span><div class="track"><div class="fill" style="width:100%;background:var(--war)"></div><div class="limit" style="left:37.9%"></div></div><span class="r">44.08 ms</span></div>
+<div class="bar"><span class="dim">AFTER</span><div class="track"><div class="fill" style="width:9%;background:var(--life)"></div><div class="limit" style="left:37.9%"></div></div><span class="c">3.97 ms</span></div>
+</div>
+<p class="limit-label" style="margin-top:14px">│ green line: one frame at 60 fps = 16.7 ms</p>
+<p class="dim" style="margin-top:10px">20-system world: 16.4 → 4.3 ms</p>
+</div>
+</article>
+
+<article class="post" id="the-lens">
+<div class="copy">
+<p class="meta">Dev log · December 2026</p>
+<h2>Nothing happens for no reason</h2>
+<p class="lede">Docking fee went up 40%? There's a blockade two systems over. Your sale got refused? This port embargoes those goods, and here's a free port one jump away.</p>
+<p class="lede">That's the Lens. Press one key on almost anything and the game tells you why, starting with a single line. It never pops up on its own.</p>
+<span class="tag">WORK IN PROGRESS · MOCKUP</span>
+</div>
+<div class="term" role="img" aria-label="Terminal mockup of the Lens explaining a docking fee rise caused by a blockade, and a refused sale because of an embargo, with a free port suggested one jump away.">
+<p>&gt; WHY</p>
+<p style="margin-top:12px">Docking fee at <span class="c">Kelso</span> +40%</p>
+<p class="dim">Because of the <span class="c">2412 Varn blockade</span>: the port pays for escorts and passes the cost on.</p>
+<p class="dim" style="margin-top:6px">[L] 3 causes · +4 more</p>
+<p class="r" style="margin-top:18px">REFUSED</p>
+<p>Sell 22 t Varn ore</p>
+<p class="dim">Kelso embargoes Varn goods during the blockade.</p>
+<p class="g" style="margin-top:6px">Free port nearby: <span class="c">Tessaly Drift</span>, 1 jump.</p>
+<p class="small" style="margin-top:14px">Example written for this post.</p>
+</div>
+</article>
+
+<article class="post" id="interface">
+<div class="copy">
+<p class="meta">Dev log · December 2026</p>
+<h2>First look at the interface</h2>
+<p class="lede">An old ship's terminal: black screen, warm phosphor text, and every colour means one thing. Amber is work and warnings. Cyan is places and data. Red is danger, and it always tells you why.</p>
+<p class="lede">One key takes you from full, to minimal, to nothing but space. If an unknown ship pulls you out of cruise, you'll still know.</p>
+<span class="tag">WORK IN PROGRESS · MOCKUP</span>
+</div>
+<div class="huds" role="img" aria-label="Three interface levels side by side: full, minimal with only route and contacts, and off with nothing but space.">
+<div class="hud"><b>FULL</b><span><span class="c">ROUTE</span> Kelso → Tessaly · 2 jumps<br>FUEL 64% · CARGO 22 t<br><span class="c">MAP</span> 3 contacts</span><span class="r">! Unknown ship · 0.4 AU</span></div>
+<div class="hud"><b>MINIMAL</b><span><span class="c">ROUTE</span> 2 jumps</span><span class="r">! Unknown ship</span></div>
+<div class="hud"><b>OFF</b><span class="dim" style="color:#6f7787">Just space.</span><span></span></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="band" id="contact">
+<div class="wrap grid">
+<div>
+<h2>Contact</h2>
+<p class="lede" style="margin-top:16px">Questions, press, playtests or just want to say hello? Email me, I read everything.</p>
+<p style="margin-top:22px"><a class="mail" href="mailto:hello@genesiswake.com">hello@genesiswake.com</a></p>
+</div>
+<div>
+<a class="btn" href="https://discord.gg/YrG5gcTmx" rel="noopener">Join the Discord</a>
+<div class="socs"><a href="https://bsky.app/profile/genesiswake.com" rel="noopener">Bluesky</a><a href="https://x.com/genesiswakegame" rel="noopener">X</a><a href="https://www.threads.com/@genesiswakegame" rel="noopener">Threads</a><a href="https://www.reddit.com/r/GenesisWake/" rel="noopener">Reddit</a></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Genesis Wake. All rights reserved. <a href="mailto:hello@genesiswake.com" style="color:inherit">hello@genesiswake.com</a></span>
+<span>Features and images show a game in development and may change.</span>
+</div>
+</footer>
+</body>
+</html>
