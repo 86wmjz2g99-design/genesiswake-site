@@ -4,8 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devlog · Genesis Wake</title>
-<meta name="description" content="Development log for Genesis Wake, a solo-developed space game where every universe is generated with a real history.">
+<meta name="description" content="Development log for Genesis Wake: how its universes are simulated, how states rise and fall, how ships are built from the inside out, and lessons from solo development.">
+<link rel="canonical" href="https://www.genesiswake.com/devlog/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0c12">
+<meta name="author" content="Genesis Wake">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Genesis Wake">
+<meta property="og:title" content="Devlog · Genesis Wake">
+<meta property="og:description" content="Development log for Genesis Wake: how its universes are simulated, how states rise and fall, how ships are built from the inside out, and lessons from solo development.">
+<meta property="og:url" content="https://www.genesiswake.com/devlog/">
+<meta property="og:image" content="https://www.genesiswake.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Genesis Wake: Every ruin has a reason. AI-assisted concept art of an alien frontier outpost.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@genesiswakegame">
+<meta name="twitter:title" content="Devlog · Genesis Wake">
+<meta name="twitter:description" content="Development log for Genesis Wake: how its universes are simulated, how states rise and fall, how ships are built from the inside out, and lessons from solo development.">
+<meta name="twitter:image" content="https://www.genesiswake.com/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Genesis Wake: Every ruin has a reason.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "@id": "https://www.genesiswake.com/devlog/#blog", "url": "https://www.genesiswake.com/devlog/", "name": "Genesis Wake devlog", "inLanguage": "en", "about": {"@id": "https://www.genesiswake.com/#game"}, "blogPost": [{"@type": "BlogPosting", "headline": "How empires end", "url": "https://www.genesiswake.com/devlog/#how-states-end", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "You arrive mid-war", "url": "https://www.genesiswake.com/devlog/#wars-in-progress", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Building ships from the inside out", "url": "https://www.genesiswake.com/devlog/#inside-out", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How I test a universe", "url": "https://www.genesiswake.com/devlog/#census", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How a universe is born", "url": "https://www.genesiswake.com/devlog/#universe-born", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "The galaxy you walk into", "url": "https://www.genesiswake.com/devlog/#galaxy-numbers", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "From 44 ms to 4 ms", "url": "https://www.genesiswake.com/devlog/#performance", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Nothing happens for no reason", "url": "https://www.genesiswake.com/devlog/#the-lens", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "First look at the interface", "url": "https://www.genesiswake.com/devlog/#interface", "datePublished": "2026-12-15"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a0c12;--deep:#10141d;--panel:#161b26;--ink:#e9e6df;--mute:#aeb4bf;--line:#2a3140;--sun:#f08a3c;--life:#5fd0c8;--war:#e5604f;--glow:#ffd29a;--term:#05070b;--amber:#F2A541;--cyan:#7CC6D6;--green:#8FD694}
