@@ -40,7 +40,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel);outline
 <a class="mark" href="#top" aria-label="Genesis Wake, home">
 <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f08a3c" stroke-width="2"/><path d="M2 13h22M13 2c4 4 4 18 0 22" fill="none" stroke="#e9e6df" stroke-width="1.6"/></svg>
 GENESIS WAKE</a>
-<nav aria-label="Sections"><a href="#world">The world</a><a href="#living">Living galaxy</a><a href="#lens">The Lens</a><a href="#features">Features</a><a href="#updates">Updates</a><a href="/devlog/">Devlog</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#world">The world</a><a href="#living">Living galaxy</a><a href="#lens">The Lens</a><a href="#features">Features</a><a href="/devlog/">Devlog</a><a href="#updates">Updates</a><a href="#contact">Contact</a></nav>
 </div>
 </header>
 
@@ -60,7 +60,7 @@ GENESIS WAKE</a>
 <div class="wrap">
 <h1>Every ruin has a reason.</h1>
 <p>Genesis Wake is a space game where every universe is generated with a real history. Empires rise, fight and fall long before you arrive, and you land in the middle of what they left behind.</p>
-<div class="cta"><a class="btn" href="#world">Explore the world</a><a class="btn ghost" href="#updates">Follow development</a></div>
+<div class="cta"><a class="btn" href="#world">Explore the world</a><a class="btn ghost" href="/devlog/">Read the devlog</a></div>
 </div>
 <span class="credit">Key art: AI-assisted concept, not in-game footage</span>
 </section>
@@ -157,6 +157,33 @@ GENESIS WAKE</a>
 </section>
 
 <style>
+#latest{background:var(--deep);border-top:1px solid var(--line)}
+#latest .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);min-height:100%}
+.card:hover,.card:focus-visible{border-color:var(--sun);outline:none;transform:translateY(-2px)}
+.card .k{font:600 12px/1.3 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sun)}
+.card h3{font-size:26px}
+.card p{color:var(--mute)}
+.card .more{margin-top:auto;color:var(--life);font-weight:600}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s,border-color .15s}}
+</style>
+<section class="band" id="latest">
+<div class="wrap">
+<div class="head">
+<h2>Latest from the devlog</h2>
+<a class="btn ghost" href="/devlog/">All devlog posts</a>
+</div>
+<div class="cards">
+<a class="card" href="/devlog/#how-states-end"><span class="k">World log</span><h3>How empires end</h3><p>Conquest, civil war, ecological collapse and plague: how states fall across 30 test universes, and what they leave behind.</p><span class="more">Read post →</span></a>
+<a class="card" href="/devlog/#wars-in-progress"><span class="k">World log</span><h3>You arrive mid-war</h3><p>Wars don't reset when you start playing. Up to 1 in 5 states is already fighting when you arrive.</p><span class="more">Read post →</span></a>
+<a class="card" href="/devlog/#inside-out"><span class="k">Process</span><h3>Building ships from the inside out</h3><p>Interiors come first, then the hull wraps around them, so every airlock leads somewhere real.</p><span class="more">Read post →</span></a>
+</div>
+</div>
+</section>
+
+<style>
 #updates{background:var(--sun);color:#17110a}
 #updates .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
 #updates .lede{color:#2c1d0d}
@@ -176,7 +203,7 @@ GENESIS WAKE</a>
 <div>
 <h2>In development</h2>
 <p class="lede" style="margin-top:16px">Genesis Wake is a solo project, being built now. Join the Discord for devlogs, screenshots and the first playtest sign-ups. A Steam page is on the way.</p>
-<div class="join"><a class="btn dark" href="https://discord.gg/YrG5gcTmx" rel="noopener">Join the Discord</a><a class="soc" href="https://bsky.app/profile/genesiswake.com" rel="noopener">Bluesky</a><a class="soc" href="https://x.com/genesiswakegame" rel="noopener">X</a><a class="soc" href="https://www.reddit.com/r/GenesisWake/" rel="noopener">Reddit</a></div>
+<div class="join"><a class="btn dark" href="https://discord.gg/YrG5gcTmx" rel="noopener">Join the Discord</a><a class="soc" href="/devlog/">Devlog</a><a class="soc" href="https://bsky.app/profile/genesiswake.com" rel="noopener">Bluesky</a><a class="soc" href="https://x.com/genesiswakegame" rel="noopener">X</a><a class="soc" href="https://www.reddit.com/r/GenesisWake/" rel="noopener">Reddit</a></div>
 </div>
 <div class="status" aria-label="Development status">
 <div><span>Simulation core</span><b>In progress</b></div>
