@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="Development log for Genesis Wake: how its universes are simulated, how states rise and fall, how ships are built from the inside out, and lessons from solo development.">
 <meta name="twitter:image" content="https://www.genesiswake.com/assets/og-image.jpg">
 <meta name="twitter:image:alt" content="Genesis Wake: Every ruin has a reason.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "@id": "https://www.genesiswake.com/devlog/#blog", "url": "https://www.genesiswake.com/devlog/", "name": "Genesis Wake devlog", "inLanguage": "en", "about": {"@id": "https://www.genesiswake.com/#game"}, "blogPost": [{"@type": "BlogPosting", "headline": "No hitch when you arrive", "url": "https://www.genesiswake.com/devlog/#arrivals", "datePublished": "2026-12-20"}, {"@type": "BlogPosting", "headline": "How empires end", "url": "https://www.genesiswake.com/devlog/#how-states-end", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "You arrive mid-war", "url": "https://www.genesiswake.com/devlog/#wars-in-progress", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Building ships from the inside out", "url": "https://www.genesiswake.com/devlog/#inside-out", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How I test a universe", "url": "https://www.genesiswake.com/devlog/#census", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How a universe is born", "url": "https://www.genesiswake.com/devlog/#universe-born", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "The galaxy you walk into", "url": "https://www.genesiswake.com/devlog/#galaxy-numbers", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "From 44 ms to 4 ms", "url": "https://www.genesiswake.com/devlog/#performance", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Nothing happens for no reason", "url": "https://www.genesiswake.com/devlog/#the-lens", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "First look at the interface", "url": "https://www.genesiswake.com/devlog/#interface", "datePublished": "2026-12-15"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "@id": "https://www.genesiswake.com/devlog/#blog", "url": "https://www.genesiswake.com/devlog/", "name": "Genesis Wake devlog", "inLanguage": "en", "about": {"@id": "https://www.genesiswake.com/#game"}, "blogPost": [{"@type": "BlogPosting", "headline": "The ones who vanished", "url": "https://www.genesiswake.com/devlog/#precursors", "datePublished": "2026-12-20"}, {"@type": "BlogPosting", "headline": "No hitch when you arrive", "url": "https://www.genesiswake.com/devlog/#arrivals", "datePublished": "2026-12-20"}, {"@type": "BlogPosting", "headline": "How empires end", "url": "https://www.genesiswake.com/devlog/#how-states-end", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "You arrive mid-war", "url": "https://www.genesiswake.com/devlog/#wars-in-progress", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Building ships from the inside out", "url": "https://www.genesiswake.com/devlog/#inside-out", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How I test a universe", "url": "https://www.genesiswake.com/devlog/#census", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How a universe is born", "url": "https://www.genesiswake.com/devlog/#universe-born", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "The galaxy you walk into", "url": "https://www.genesiswake.com/devlog/#galaxy-numbers", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "From 44 ms to 4 ms", "url": "https://www.genesiswake.com/devlog/#performance", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Nothing happens for no reason", "url": "https://www.genesiswake.com/devlog/#the-lens", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "First look at the interface", "url": "https://www.genesiswake.com/devlog/#interface", "datePublished": "2026-12-15"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -154,6 +154,23 @@ GENESIS WAKE</a>
 
 <section class="band">
 <div class="wrap posts">
+
+<article class="post" id="precursors">
+<div class="copy">
+<p class="meta">Devlog #7 · World log · December 2026</p>
+<h2>The ones who vanished</h2>
+<p class="lede">In the last world log I promised precursors. They're in. Most peoples in Genesis Wake survive the fall of their states: they move on and rebuild. But now, rarely, a whole civilization dies out.</p>
+<p class="lede">It only happens when there's nowhere left to go. An ecosystem collapses, a plague spreads or a star dies, and no colony or refuge can take the survivors in. In the 20-system test universes, about 1 in 12 civilizations is gone before you arrive.</p>
+<p class="lede">What they leave behind stays: capitals, colonies, stations and derelict ships, now true precursor sites. Nobody alive remembers who built them, but the history does, and the Lens can tell you what happened.</p>
+<span class="tag">IN DEVELOPMENT · TEST UNIVERSES</span>
+</div>
+<div class="nums">
+<div class="num"><strong>1 in 12</strong><span>civilizations vanished before play begins (8.3%, 20-system test universes)</span></div>
+<div class="num"><strong>3</strong><span>ways a people can die out: ecological collapse, plague or a dying star</span></div>
+<div class="num"><strong>0</strong><span>die out while a colony or refuge could still take them in</span></div>
+<div class="num"><strong>5–15%</strong><span>the target range every test universe is checked against</span></div>
+</div>
+</article>
 
 <article class="post" id="arrivals">
 <div class="copy">
