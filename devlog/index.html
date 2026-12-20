@@ -29,7 +29,7 @@
 <meta name="twitter:description" content="Development log for Genesis Wake: how its universes are simulated, how states rise and fall, how ships are built from the inside out, and lessons from solo development.">
 <meta name="twitter:image" content="https://www.genesiswake.com/assets/og-image.jpg">
 <meta name="twitter:image:alt" content="Genesis Wake: Every ruin has a reason.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "@id": "https://www.genesiswake.com/devlog/#blog", "url": "https://www.genesiswake.com/devlog/", "name": "Genesis Wake devlog", "inLanguage": "en", "about": {"@id": "https://www.genesiswake.com/#game"}, "blogPost": [{"@type": "BlogPosting", "headline": "How empires end", "url": "https://www.genesiswake.com/devlog/#how-states-end", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "You arrive mid-war", "url": "https://www.genesiswake.com/devlog/#wars-in-progress", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Building ships from the inside out", "url": "https://www.genesiswake.com/devlog/#inside-out", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How I test a universe", "url": "https://www.genesiswake.com/devlog/#census", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How a universe is born", "url": "https://www.genesiswake.com/devlog/#universe-born", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "The galaxy you walk into", "url": "https://www.genesiswake.com/devlog/#galaxy-numbers", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "From 44 ms to 4 ms", "url": "https://www.genesiswake.com/devlog/#performance", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Nothing happens for no reason", "url": "https://www.genesiswake.com/devlog/#the-lens", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "First look at the interface", "url": "https://www.genesiswake.com/devlog/#interface", "datePublished": "2026-12-15"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "@id": "https://www.genesiswake.com/devlog/#blog", "url": "https://www.genesiswake.com/devlog/", "name": "Genesis Wake devlog", "inLanguage": "en", "about": {"@id": "https://www.genesiswake.com/#game"}, "blogPost": [{"@type": "BlogPosting", "headline": "No hitch when you arrive", "url": "https://www.genesiswake.com/devlog/#arrivals", "datePublished": "2026-12-20"}, {"@type": "BlogPosting", "headline": "How empires end", "url": "https://www.genesiswake.com/devlog/#how-states-end", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "You arrive mid-war", "url": "https://www.genesiswake.com/devlog/#wars-in-progress", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Building ships from the inside out", "url": "https://www.genesiswake.com/devlog/#inside-out", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How I test a universe", "url": "https://www.genesiswake.com/devlog/#census", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "How a universe is born", "url": "https://www.genesiswake.com/devlog/#universe-born", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "The galaxy you walk into", "url": "https://www.genesiswake.com/devlog/#galaxy-numbers", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "From 44 ms to 4 ms", "url": "https://www.genesiswake.com/devlog/#performance", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "Nothing happens for no reason", "url": "https://www.genesiswake.com/devlog/#the-lens", "datePublished": "2026-12-15"}, {"@type": "BlogPosting", "headline": "First look at the interface", "url": "https://www.genesiswake.com/devlog/#interface", "datePublished": "2026-12-15"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -154,6 +154,27 @@ GENESIS WAKE</a>
 
 <section class="band">
 <div class="wrap posts">
+
+<article class="post" id="arrivals">
+<div class="copy">
+<p class="meta">Devlog #6 · Process · December 2026</p>
+<h2>No hitch when you arrive</h2>
+<p class="lede">A living universe is heavy. Everyone in it has a life, and the game has to keep up with all of them while you play. This week was spent making sure you never feel that. In a 50-system test world, the worst hitch fell from 315 ms to 33 ms, inside the hard limit I've set for the game: never more than two frames at 60 fps.</p>
+<p class="lede">The fix for arrivals is my favourite. The people at your destination come to life during your trip, one at a time, out of sight, so they're ready when you dock. When you leave, they fade back into the background, but they keep their memories. Come back later and they'll remember you.</p>
+<p class="lede">Every kind of order you can give, from jumping and trading to docking, landing and claiming land, now runs in a 90-minute test. A jump used to take about a third of a second to confirm. Now a typical order is confirmed in about 9 ms.</p>
+<span class="tag">MEASURED IN TESTING</span>
+</div>
+<div class="term" role="img" aria-label="Bar chart: the worst hitch in a 50-system test world fell from 315 milliseconds to 33 milliseconds, at the hard limit of two frames at 60 frames per second. Typical order confirmation is about 9 milliseconds, measured over a 90-minute test with 552 orders and 4 trips.">
+<p class="dim">Worst hitch · 50-system world</p>
+<div class="bars" style="margin-top:18px">
+<div class="bar"><span class="dim">BEFORE</span><div class="track"><div class="fill" style="width:100%;background:var(--war)"></div><div class="limit" style="left:10.6%"></div></div><span class="r">315 ms</span></div>
+<div class="bar"><span class="dim">AFTER</span><div class="track"><div class="fill" style="width:10.5%;background:var(--life)"></div><div class="limit" style="left:10.6%"></div></div><span class="c">33 ms</span></div>
+</div>
+<p class="limit-label" style="margin-top:14px">│ green line: two frames at 60 fps = 33 ms</p>
+<p class="dim" style="margin-top:10px">Typical order confirmed in about 9 ms</p>
+<p class="dim">90-minute test: 552 orders, 4 trips</p>
+</div>
+</article>
 
 <article class="post" id="how-states-end">
 <div class="copy">
